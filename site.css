@@ -296,3 +296,12 @@ p { margin: 0; }
 .details h3 { font-size: 21px; }
 .details ul { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .details li { background: var(--soft); border-radius: 999px; padding: 7px 14px; font-size: 15px; font-weight: 500; }
+
+/* Creator-Kasten ganz unten auf der Startseite (28.11.) */
+.creator-band { margin-top: 24px; background: var(--soft); border-radius: 32px; padding: clamp(32px, 6vw, 64px) clamp(24px, 6vw, 72px); display: grid; gap: 28px; align-items: center; }
+@media (min-width: 900px) { .creator-band { grid-template-columns: 1.3fr .7fr; } }
+.creator-band .kicker { font-size: 15px; font-weight: 600; color: var(--muted); margin: 0 0 10px; }
+.creator-band h2 { font-size: clamp(26px, 3.4vw, 36px); }
+.creator-band .incl { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; font-size: 17px; }
+.creator-band .incl li { padding-left: 26px; position: relative; }
+.creator-band .incl li::before { content: ""; position: absolute; left: 3px; top: 6px; width: 10px; height: 5px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }

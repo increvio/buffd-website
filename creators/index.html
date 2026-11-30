@@ -30,7 +30,8 @@
 .hero-art .p1,.hero-art .p2{position:absolute;width:58%}
 .hero-art .p1{right:2%;top:0;z-index:2}
 .hero-art .p2{left:0;top:9%;transform:rotate(-5deg);z-index:1}
-.hero-art img{clip-path:inset(2.5% 6.7% 4.9% 6.7% round 14% / 7%);filter:drop-shadow(0 18px 30px rgba(0,0,0,.16))}
+.hero-art .ph{filter:drop-shadow(0 18px 28px rgba(0,0,0,.16))}
+.hero-art .ph img{display:block;width:100%;height:auto;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%201874%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20x%3D%2271%22%20y%3D%2251%22%20width%3D%22818%22%20height%3D%221726%22%20rx%3D%22112%22%2F%3E%3Crect%20x%3D%2262%22%20y%3D%22276%22%20width%3D%2214%22%20height%3D%2280%22%20rx%3D%224%22%2F%3E%3Crect%20x%3D%2262%22%20y%3D%22408%22%20width%3D%2214%22%20height%3D%22134%22%20rx%3D%224%22%2F%3E%3Crect%20x%3D%2262%22%20y%3D%22563%22%20width%3D%2214%22%20height%3D%22133%22%20rx%3D%224%22%2F%3E%3Crect%20x%3D%22884%22%20y%3D%22447%22%20width%3D%2216%22%20height%3D%22203%22%20rx%3D%224%22%2F%3E%3Crect%20x%3D%22884%22%20y%3D%22927%22%20width%3D%2216%22%20height%3D%22145%22%20rx%3D%224%22%2F%3E%3C%2Fsvg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%201874%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20x%3D%2271%22%20y%3D%2251%22%20width%3D%22818%22%20height%3D%221726%22%20rx%3D%22112%22%2F%3E%3Crect%20x%3D%2262%22%20y%3D%22276%22%20width%3D%2214%22%20height%3D%2280%22%20rx%3D%224%22%2F%3E%3Crect%20x%3D%2262%22%20y%3D%22408%22%20width%3D%2214%22%20height%3D%22134%22%20rx%3D%224%22%2F%3E%3Crect%20x%3D%2262%22%20y%3D%22563%22%20width%3D%2214%22%20height%3D%22133%22%20rx%3D%224%22%2F%3E%3Crect%20x%3D%22884%22%20y%3D%22447%22%20width%3D%2216%22%20height%3D%22203%22%20rx%3D%224%22%2F%3E%3Crect%20x%3D%22884%22%20y%3D%22927%22%20width%3D%2216%22%20height%3D%22145%22%20rx%3D%224%22%2F%3E%3C%2Fsvg%3E") 0 0/100% 100% no-repeat}
 .chip{position:absolute;z-index:3;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:12px 16px;display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.25;white-space:nowrap}
 .chip b{display:block;font-size:17px;letter-spacing:-.01em}
 .chip small{color:var(--muted);font-size:13px}
@@ -117,8 +118,8 @@ form .btn:disabled{opacity:.5;cursor:default}
     <div class="cta-row"><a class="btn" href="#apply">Apply in 1 minute</a><a class="btn btn-light" href="#how">How it works</a></div>
   </div>
   <div class="hero-art" aria-hidden="true">
-    <img class="p2" src="/img/app/en/training-480.webp?v=1795364733" srcset="/img/app/en/training-480.webp?v=1795364733 480w, /img/app/en/training-960.webp?v=1795364733 960w" sizes="260px" width="1240" height="2420" alt="">
-    <img class="p1" src="/img/app/en/muscle-480.webp?v=1795364733" srcset="/img/app/en/muscle-480.webp?v=1795364733 480w, /img/app/en/muscle-960.webp?v=1795364733 960w" sizes="260px" width="1240" height="2420" fetchpriority="high" alt="">
+    <span class="ph p2"><img src="/img/app/en/training-480.webp?v=1795364733" srcset="/img/app/en/training-480.webp?v=1795364733 480w, /img/app/en/training-960.webp?v=1795364733 960w" sizes="260px" width="1240" height="2420" alt=""></span>
+    <span class="ph p1"><img src="/img/app/en/muscle-480.webp?v=1795364733" srcset="/img/app/en/muscle-480.webp?v=1795364733 480w, /img/app/en/muscle-960.webp?v=1795364733 960w" sizes="260px" width="1240" height="2420" fetchpriority="high" alt=""></span>
     <div class="chip c3"><span class="ico">#</span><span><b>YOURNAME</b><small>Your code</small></span></div>
     <div class="chip c1"><span class="ico g">$</span><span><b>+$10.00</b><small>New yearly sub</small></span></div>
     <div class="chip c2"><span class="ico g">$</span><span><b>+$2.50</b><small>New monthly sub</small></span></div>

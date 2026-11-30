@@ -22,7 +22,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Buffd Guides" href="/feed.xml">
-<link rel="stylesheet" href="/site.css?v=1795887576">
+<link rel="stylesheet" href="/site.css?v=1796066442">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "High-Protein Snacks: 25 Easy Ideas With 15 to 30 g Protein", "description": "Easy high-protein snacks for muscle gain and fat loss, with protein per serving. Sweet, savory, no-prep and on-the-go ideas, plus how to fit them into your day.", "image": "https://buffd.app/img/guides/high-protein-snacks.jpg", "datePublished": "2026-11-08", "dateModified": "2026-11-08", "author": {"@type": "Person", "@id": "https://buffd.app/about/timur-leontyev/#person", "name": "Timur Leontyev", "url": "https://buffd.app/about/timur-leontyev/", "jobTitle": "Founder of Buffd", "worksFor": {"@id": "https://buffd.app/#org"}}, "publisher": {"@type": "Organization", "@id": "https://buffd.app/#org", "name": "Buffd", "url": "https://buffd.app/", "logo": "https://buffd.app/img/app-icon.png", "email": "support@increvio.com"}, "mainEntityOfPage": "https://buffd.app/guides/high-protein-snacks/", "articleSection": "Nutrition", "wordCount": 768, "inLanguage": "en"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://buffd.app/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://buffd.app/guides/"}, {"@type": "ListItem", "position": 3, "name": "Nutrition", "item": "https://buffd.app/guides/nutrition/"}, {"@type": "ListItem", "position": 4, "name": "High-Protein Snacks: 25 Easy Ideas With 15 to 30 g Protein", "item": "https://buffd.app/guides/high-protein-snacks/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the best high-protein snack?", "acceptedAnswer": {"@type": "Answer", "text": "For most people, skyr, Greek yogurt, cottage cheese or quark: cheap, easy, 20 to 30 g protein per serving, and available everywhere."}}, {"@type": "Question", "name": "Are protein snacks good for weight loss?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. They help you hit your protein target and keep you full, which makes a calorie deficit easier."}}, {"@type": "Question", "name": "Can I eat protein snacks every day?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Protein from varied whole-food snacks is part of a normal healthy diet for most people. People with kidney disease should talk to a doctor about protein intake."}}]}</script>
@@ -102,6 +102,11 @@
 <a class="dock btn" href="https://apps.apple.com/app/id6825500313"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>Download on the App Store</a>
 <script>
 (() => {
+  // Wer von der Creator-Seite kommt, sieht oben immer einen Weg zurück
+  try { if (sessionStorage.getItem('fromCreators')) {
+    const b = document.createElement('a'); b.href = '/creators/'; b.className = 'back-creators'; b.textContent = '← Back to Buffd for creators';
+    document.querySelector('.nav')?.prepend(b);
+  } } catch {}
   // Sprünge innerhalb der Seite ohne #… in der Adresse, damit Neuladen oben startet
   if (location.hash && performance.getEntriesByType('navigation')[0]?.type === 'reload') {
     history.scrollRestoration = 'manual';

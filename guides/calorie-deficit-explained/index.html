@@ -22,7 +22,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Buffd Guides" href="/feed.xml">
-<link rel="stylesheet" href="/site.css?v=1795887576">
+<link rel="stylesheet" href="/site.css?v=1796066442">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Calorie Deficit Explained: How to Calculate Yours", "description": "What a calorie deficit is, how to calculate your maintenance calories and a safe deficit, why the 3,500 kcal rule is too simple, and how to adjust as you go.", "image": "https://buffd.app/img/guides/calorie-deficit-explained.jpg", "datePublished": "2026-11-08", "dateModified": "2026-11-08", "author": {"@type": "Person", "@id": "https://buffd.app/about/timur-leontyev/#person", "name": "Timur Leontyev", "url": "https://buffd.app/about/timur-leontyev/", "jobTitle": "Founder of Buffd", "worksFor": {"@id": "https://buffd.app/#org"}}, "publisher": {"@type": "Organization", "@id": "https://buffd.app/#org", "name": "Buffd", "url": "https://buffd.app/", "logo": "https://buffd.app/img/app-icon.png", "email": "support@increvio.com"}, "mainEntityOfPage": "https://buffd.app/guides/calorie-deficit-explained/", "articleSection": "Nutrition", "wordCount": 887, "inLanguage": "en"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://buffd.app/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://buffd.app/guides/"}, {"@type": "ListItem", "position": 3, "name": "Nutrition", "item": "https://buffd.app/guides/nutrition/"}, {"@type": "ListItem", "position": 4, "name": "Calorie Deficit Explained: How to Calculate Yours", "item": "https://buffd.app/guides/calorie-deficit-explained/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How big should my calorie deficit be?", "acceptedAnswer": {"@type": "Answer", "text": "For most people, about 10 to 25% below maintenance, aiming to lose 0.5 to 1% of body weight per week. Bigger deficits are harder to stick to and risk more muscle loss."}}, {"@type": "Question", "name": "Can I lose fat without counting calories?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you create a deficit another way, for example with a meal plan, portion control or eating mostly whole foods. Counting is one tool, not a requirement."}}, {"@type": "Question", "name": "Why am I not losing weight in a calorie deficit?", "acceptedAnswer": {"@type": "Answer", "text": "Often the deficit is smaller than estimated (untracked food, overestimated activity), or water retention is hiding fat loss. Track the weekly average for two to three weeks and adjust."}}]}</script>
@@ -110,6 +110,11 @@
 <a class="dock btn" href="https://apps.apple.com/app/id6825500313"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>Download on the App Store</a>
 <script>
 (() => {
+  // Wer von der Creator-Seite kommt, sieht oben immer einen Weg zurück
+  try { if (sessionStorage.getItem('fromCreators')) {
+    const b = document.createElement('a'); b.href = '/creators/'; b.className = 'back-creators'; b.textContent = '← Back to Buffd for creators';
+    document.querySelector('.nav')?.prepend(b);
+  } } catch {}
   // Sprünge innerhalb der Seite ohne #… in der Adresse, damit Neuladen oben startet
   if (location.hash && performance.getEntriesByType('navigation')[0]?.type === 'reload') {
     history.scrollRestoration = 'manual';

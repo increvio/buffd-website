@@ -22,7 +22,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Buffd Guides" href="/feed.xml">
-<link rel="stylesheet" href="/site.css?v=1795887576">
+<link rel="stylesheet" href="/site.css?v=1796066442">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How Many Sets Per Week to Build Muscle? The Research Answer", "description": "Aim for at least 10 hard sets per muscle per week to build muscle. What the research says about training volume, how to count sets and how to split them.", "image": "https://buffd.app/img/guides/how-many-sets-per-week-to-build-muscle.jpg", "datePublished": "2026-11-08", "dateModified": "2026-11-08", "author": {"@type": "Person", "@id": "https://buffd.app/about/timur-leontyev/#person", "name": "Timur Leontyev", "url": "https://buffd.app/about/timur-leontyev/", "jobTitle": "Founder of Buffd", "worksFor": {"@id": "https://buffd.app/#org"}}, "publisher": {"@type": "Organization", "@id": "https://buffd.app/#org", "name": "Buffd", "url": "https://buffd.app/", "logo": "https://buffd.app/img/app-icon.png", "email": "support@increvio.com"}, "mainEntityOfPage": "https://buffd.app/guides/how-many-sets-per-week-to-build-muscle/", "articleSection": "Training", "wordCount": 975, "inLanguage": "en"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://buffd.app/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://buffd.app/guides/"}, {"@type": "ListItem", "position": 3, "name": "Training", "item": "https://buffd.app/guides/training/"}, {"@type": "ListItem", "position": 4, "name": "How Many Sets Per Week to Build Muscle? The Research Answer", "item": "https://buffd.app/guides/how-many-sets-per-week-to-build-muscle/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is 3 sets per exercise enough?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on how many exercises per muscle you do per week. Three sets of one chest exercise twice a week equals six weekly sets, which is fine for beginners. Intermediates usually need more."}}, {"@type": "Question", "name": "Can you do too many sets?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Beyond your recovery capacity, more sets lead to fatigue, worse performance and possibly less growth. Increase volume gradually and watch your progress."}}, {"@type": "Question", "name": "Do sets to failure count more?", "acceptedAnswer": {"@type": "Answer", "text": "Sets close to failure (0 to 3 reps left) all count as hard sets. Going all the way to failure adds fatigue and only small extra benefit for most people."}}]}</script>
@@ -111,6 +111,11 @@
 <a class="dock btn" href="https://apps.apple.com/app/id6825500313"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>Download on the App Store</a>
 <script>
 (() => {
+  // Wer von der Creator-Seite kommt, sieht oben immer einen Weg zurück
+  try { if (sessionStorage.getItem('fromCreators')) {
+    const b = document.createElement('a'); b.href = '/creators/'; b.className = 'back-creators'; b.textContent = '← Back to Buffd for creators';
+    document.querySelector('.nav')?.prepend(b);
+  } } catch {}
   // Sprünge innerhalb der Seite ohne #… in der Adresse, damit Neuladen oben startet
   if (location.hash && performance.getEntriesByType('navigation')[0]?.type === 'reload') {
     history.scrollRestoration = 'manual';

@@ -258,3 +258,11 @@ html:not(.js) .rig, html:not(.js) .fan, html:not(.js) .hint, html:not(.js) .gian
 .final .btn { white-space: nowrap; padding: 0 18px; width: 100%; }
 @media (max-width: 899px) { .price-grid .phone-shot { width: min(54%, 240px); } }
 @media (min-width: 900px) { .final .btn { width: auto; } }
+
+/* Preise: drei Handys nebeneinander, Hexagon vorn in der Mitte (Timur 30.11.) */
+.trio { display: flex; justify-content: center; align-items: center; }
+.trio img { width: 40%; flex: none; mix-blend-mode: multiply; -webkit-mask-image: none; mask-image: none; }
+.trio img:nth-child(1) { margin-right: -7%; transform: scale(.86) rotate(-3deg); }
+.trio img:nth-child(3) { margin-left: -7%; transform: scale(.86) rotate(3deg); }
+.trio img:nth-child(2) { position: relative; z-index: 1; width: 44%; }
+@media (min-width: 900px) { .price-grid { grid-template-columns: 1.15fr .85fr; gap: 40px; } .price-grid .prices { grid-template-columns: 1fr; } }

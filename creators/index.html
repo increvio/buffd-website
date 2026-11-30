@@ -25,7 +25,8 @@
 .c-hero .lead{margin-top:22px}
 .pill{display:inline-flex;align-items:center;gap:8px;background:var(--soft);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600;margin-bottom:22px}
 .pill i{width:8px;height:8px;border-radius:50%;background:var(--green);display:block}
-.hero-art{position:relative;max-width:440px;width:100%;margin:0 auto;aspect-ratio:1/1.12}
+.hero-art{position:relative;max-width:440px;width:100%;margin:0 auto;aspect-ratio:1/1.12;overflow:visible}
+.c-hero{overflow-x:clip}
 .hero-art .p1,.hero-art .p2{position:absolute;width:58%}
 .hero-art .p1{right:2%;top:0;z-index:2}
 .hero-art .p2{left:0;top:9%;opacity:.95;transform:rotate(-5deg);z-index:1}
@@ -34,10 +35,10 @@
 .chip small{color:var(--muted);font-size:13px}
 .chip .ico{width:36px;height:36px;border-radius:11px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;flex:none}
 .chip .ico.g{background:var(--green)}
-.chip.c1{left:-2%;bottom:20%}
-.chip.c2{right:-3%;bottom:4%}
-.chip.c3{left:6%;top:-2%}
-@media(max-width:520px){.chip{font-size:13px;padding:10px 12px}.chip b{font-size:15px}.chip .ico{width:30px;height:30px}.chip.c1{left:0}.chip.c2{right:0}}
+.chip.c1{left:0;bottom:22%}
+.chip.c2{right:0;bottom:6%}
+.chip.c3{left:4%;top:0}
+@media(max-width:520px),(min-width:900px) and (max-width:1180px){.chip{font-size:13px;padding:10px 12px;gap:10px}.chip b{font-size:15px}.chip .ico{width:30px;height:30px}}
 @media(prefers-reduced-motion:no-preference){.chip{animation:pop .6s cubic-bezier(.2,.9,.3,1.3) both}.chip.c1{animation-delay:.25s}.chip.c2{animation-delay:.55s}.chip.c3{animation-delay:.85s}
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}}
 

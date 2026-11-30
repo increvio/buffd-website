@@ -22,7 +22,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Buffd Guides" href="/feed.xml">
-<link rel="stylesheet" href="/site.css?v=1795887576">
+<link rel="stylesheet" href="/site.css?v=1796066442">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "When-Then Plans: The Easiest Way to Actually Do Your Workouts", "description": "Writing down when and where you'll exercise raised follow-through to 91% in one study. How to make when-then plans for training and food.", "image": "https://buffd.app/img/guides/when-and-where-plan-workouts.jpg", "datePublished": "2026-11-08", "dateModified": "2026-11-08", "author": {"@type": "Person", "@id": "https://buffd.app/about/timur-leontyev/#person", "name": "Timur Leontyev", "url": "https://buffd.app/about/timur-leontyev/", "jobTitle": "Founder of Buffd", "worksFor": {"@id": "https://buffd.app/#org"}}, "publisher": {"@type": "Organization", "@id": "https://buffd.app/#org", "name": "Buffd", "url": "https://buffd.app/", "logo": "https://buffd.app/img/app-icon.png", "email": "support@increvio.com"}, "mainEntityOfPage": "https://buffd.app/guides/when-and-where-plan-workouts/", "articleSection": "Consistency & habits", "wordCount": 1048, "inLanguage": "en"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://buffd.app/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://buffd.app/guides/"}, {"@type": "ListItem", "position": 3, "name": "Consistency & habits", "item": "https://buffd.app/guides/consistency/"}, {"@type": "ListItem", "position": 4, "name": "When-Then Plans: The Easiest Way to Actually Do Your Workouts", "item": "https://buffd.app/guides/when-and-where-plan-workouts/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an implementation intention?", "acceptedAnswer": {"@type": "Answer", "text": "A specific plan in the form \"When situation X arises, I will perform behavior Y.\" It links a goal to a concrete cue, so the behavior starts more automatically."}}, {"@type": "Question", "name": "Do when-then plans work long term?", "acceptedAnswer": {"@type": "Answer", "text": "They're strongest in the first weeks, when habits haven't formed yet. Over time, repeating the plan in the same situation turns it into a habit, which is exactly the goal."}}, {"@type": "Question", "name": "How many plans should I make?", "acceptedAnswer": {"@type": "Answer", "text": "Start with one or two. Too many plans at once can be confusing. One for training days and one for your biggest obstacle is a great start."}}]}</script>
@@ -116,6 +116,11 @@
 <a class="dock btn" href="https://apps.apple.com/app/id6825500313"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>Download on the App Store</a>
 <script>
 (() => {
+  // Wer von der Creator-Seite kommt, sieht oben immer einen Weg zurück
+  try { if (sessionStorage.getItem('fromCreators')) {
+    const b = document.createElement('a'); b.href = '/creators/'; b.className = 'back-creators'; b.textContent = '← Back to Buffd for creators';
+    document.querySelector('.nav')?.prepend(b);
+  } } catch {}
   // Sprünge innerhalb der Seite ohne #… in der Adresse, damit Neuladen oben startet
   if (location.hash && performance.getEntriesByType('navigation')[0]?.type === 'reload') {
     history.scrollRestoration = 'manual';

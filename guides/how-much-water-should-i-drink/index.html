@@ -22,7 +22,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Buffd Guides" href="/feed.xml">
-<link rel="stylesheet" href="/site.css?v=1795887576">
+<link rel="stylesheet" href="/site.css?v=1796066442">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How Much Water Should You Drink a Day? (Including Workouts)", "description": "How much water you need per day, including food and training. Official guidelines (2 to 2.5 L total), signs of good hydration and how to drink more without thinking.", "image": "https://buffd.app/img/guides/how-much-water-should-i-drink.jpg", "datePublished": "2026-11-08", "dateModified": "2026-11-08", "author": {"@type": "Person", "@id": "https://buffd.app/about/timur-leontyev/#person", "name": "Timur Leontyev", "url": "https://buffd.app/about/timur-leontyev/", "jobTitle": "Founder of Buffd", "worksFor": {"@id": "https://buffd.app/#org"}}, "publisher": {"@type": "Organization", "@id": "https://buffd.app/#org", "name": "Buffd", "url": "https://buffd.app/", "logo": "https://buffd.app/img/app-icon.png", "email": "support@increvio.com"}, "mainEntityOfPage": "https://buffd.app/guides/how-much-water-should-i-drink/", "articleSection": "Nutrition", "wordCount": 713, "inLanguage": "en"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://buffd.app/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://buffd.app/guides/"}, {"@type": "ListItem", "position": 3, "name": "Nutrition", "item": "https://buffd.app/guides/nutrition/"}, {"@type": "ListItem", "position": 4, "name": "How Much Water Should You Drink a Day? (Including Workouts)", "item": "https://buffd.app/guides/how-much-water-should-i-drink/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much water should I drink if I work out?", "acceptedAnswer": {"@type": "Answer", "text": "Your normal daily amount (about 1.5 to 2 L from drinks) plus roughly 0.5 to 1 L per hour of sweaty training. Drink to thirst and watch urine color."}}, {"@type": "Question", "name": "Does coffee count toward water intake?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In normal amounts, coffee and tea contribute to hydration. Very large amounts of caffeine can increase urine output slightly."}}, {"@type": "Question", "name": "Is 3 liters of water a day too much?", "acceptedAnswer": {"@type": "Answer", "text": "For most healthy adults, 3 L spread over the day is fine, especially if you train or it's hot. Spread it out instead of drinking large amounts at once."}}]}</script>
@@ -104,6 +104,11 @@
 <a class="dock btn" href="https://apps.apple.com/app/id6825500313"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>Download on the App Store</a>
 <script>
 (() => {
+  // Wer von der Creator-Seite kommt, sieht oben immer einen Weg zurück
+  try { if (sessionStorage.getItem('fromCreators')) {
+    const b = document.createElement('a'); b.href = '/creators/'; b.className = 'back-creators'; b.textContent = '← Back to Buffd for creators';
+    document.querySelector('.nav')?.prepend(b);
+  } } catch {}
   // Sprünge innerhalb der Seite ohne #… in der Adresse, damit Neuladen oben startet
   if (location.hash && performance.getEntriesByType('navigation')[0]?.type === 'reload') {
     history.scrollRestoration = 'manual';

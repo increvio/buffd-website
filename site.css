@@ -305,3 +305,7 @@ p { margin: 0; }
 .creator-band .incl { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; font-size: 17px; }
 .creator-band .incl li { padding-left: 26px; position: relative; }
 .creator-band .incl li::before { content: ""; position: absolute; left: 3px; top: 6px; width: 10px; height: 5px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
+
+/* Zurück zur Creator-Seite (nur wer in dieser Sitzung von /creators kommt) */
+.back-creators { display: block; background: var(--ink); color: #fff; text-align: center; font: 600 14px/1 var(--font); padding: 11px 16px; text-decoration: none; }
+.back-creators:hover { text-decoration: underline; }

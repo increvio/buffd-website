@@ -309,3 +309,12 @@ p { margin: 0; }
 /* Zurück zur Creator-Seite (nur wer in dieser Sitzung von /creators kommt) */
 .back-creators { display: block; background: var(--ink); color: #fff; text-align: center; font: 600 14px/1 var(--font); padding: 11px 16px; text-decoration: none; }
 .back-creators:hover { text-decoration: underline; }
+
+/* 3.12.2026 (Audit): Kasten-Titel ohne Überschrift, Initialen per CSS, App-Bild im Ratgeber */
+.box-label { font-size: 15px; margin: 0 0 10px; color: var(--muted); font-weight: 600; }
+.sources .box-label { margin-top: 1.4em; }
+.avatar[data-i]::before { content: attr(data-i); }
+.app-shot { margin: 2em 0; }
+.app-shot img { width: 260px; max-width: 72%; height: auto; }
+.app-shot figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.related { border-top: 1px solid var(--line); padding-top: 40px; }

@@ -218,8 +218,8 @@ body.on-dark .nav .btn { background: #fff; color: #1c1c1e; }
 
 /* ---------- Fächer am Ende: vier Bilder fahren hinter dem Handy aus ---------- */
 .fan { position: relative; flex: none; }
-.fan img { position: absolute; z-index: calc(2 - var(--ak)); left: 50%; top: 50%; max-width: none; width: calc(486.7px * var(--ps)); height: auto;
-  margin: calc(-464px * var(--ps)) 0 0 calc(-243.35px * var(--ps)); opacity: 0; transform: scale(calc(1 - var(--ak) * .09));
+.fan img { position: absolute; z-index: calc(2 - var(--ak)); left: 50%; top: 50%; max-width: none; width: calc(445.8px * var(--ps)); height: auto;
+  margin: calc(-452.4px * var(--ps)) 0 0 calc(-222.9px * var(--ps)); filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .14)); opacity: 0; transform: scale(calc(1 - var(--ak) * .09));
   transition: opacity .9s ease .5s, transform 1.7s cubic-bezier(.2, .8, .2, 1) .5s; }
 .fan img[data-k="-2"] { --k: -2; --ak: 2; } .fan img[data-k="-1"] { --k: -1; --ak: 1; } .fan img[data-k="1"] { --k: 1; --ak: 1; } .fan img[data-k="2"] { --k: 2; --ak: 2; }
 .scene.live .fan img { opacity: 1; transform: translate3d(calc(var(--k) * 337px * var(--ps)), calc(var(--ak) * 14px), 0) scale(calc(1 - var(--ak) * .09)) rotate(calc(var(--k) * 3deg)); }
@@ -275,7 +275,7 @@ html:not(.js) .ph, html:not(.js) .fan, html:not(.js) .hint, html:not(.js) .giant
 
 /* Preise: drei Handys nebeneinander, Hexagon vorn in der Mitte (Timur 30.11.) */
 .trio { display: flex; justify-content: center; align-items: center; }
-.trio img { width: 40%; flex: none; mix-blend-mode: multiply; -webkit-mask-image: none; mask-image: none; }
+.trio img { width: 40%; flex: none; -webkit-mask-image: none; mask-image: none; }
 .trio img:nth-child(1) { margin-right: -7%; transform: scale(.86) rotate(-3deg); }
 .trio img:nth-child(3) { margin-left: -7%; transform: scale(.86) rotate(3deg); }
 .trio img:nth-child(2) { position: relative; z-index: 1; width: 44%; }

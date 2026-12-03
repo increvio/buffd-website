@@ -25,6 +25,7 @@
 <link rel="alternate" type="application/rss+xml" title="Buffd Guides" href="/feed.xml">
 <link rel="stylesheet" href="/site.css?v=1796322688">
 <script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/hc.js?v=1796324465"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,7 +41,7 @@
 </div></header>
 <main id="main" class="wrap"><div class="page"><p class="eyebrow">Legal</p>
 <h1>Privacy Policy</h1>
-<p class="note">This is an English translation for your convenience. The legally binding version is the German original: <a href="/datenschutz/">Datenschutzerklärung</a>. Last updated: November 28, 2026.</p>
+<p class="note">This is an English translation for your convenience. The legally binding version is the German original: <a href="/datenschutz/">Datenschutzerklärung</a>. Last updated: December 3, 2026.</p>
 
 <h2>1. Who is responsible?</h2>
 <p>Timur Leontyev<br>Am Neudeck 10<br>81541 Munich, Germany<br>Email: <a href="mailto:support@increvio.com">support@increvio.com</a> (also for privacy requests)</p>
@@ -108,8 +109,9 @@
 <p>Only if you explicitly tap "Allow" in the chat or turn on "Chat may use my data" does the chat also get your goal and daily targets (calories, protein), what you ate and logged today, the values of the planned dishes, today's workout and a short summary of your own data: weight trend of the last 8 weeks (weekly averages), sleep duration from Apple Health (if connected: average of the last 7 nights and of the 3 weeks before, shortest night), your mood, energy and tags (if logged), workouts of the last 4 weeks with sets, weights, reps and personal bests, skipped workouts with reason, other sports, your streak, your meal plan of the week with deviations, and your goals.</p>
 <p>No name, email address or user ID is sent to Anthropic, and no data of friends. We store neither the messages nor the summary, only when you used the chat (for a daily limit). Anthropic does not use the data to train its models. Legal basis: Art. 6(1)(b) GDPR; for health data Art. 9(2)(a) GDPR (your explicit consent). You can withdraw consent at any time under Settings → App → Data &amp; privacy.</p>
 
-<h3>3.5 Anonymous usage statistics (only with consent)</h3>
+<h3>3.5 Usage statistics (only with consent)</h3>
 <p>Only if you choose "Yes, sure" in the app do we send anonymous events to TelemetryDeck, e.g. "workout finished", "day checked off", "weight logged" (without the value). This includes which screens and buttons you use in the app. No names, no weight, no food. With the same consent, we send once a day whether the app crashed or froze (type of error and app version, no content). You can turn this off under Settings → App → Data &amp; privacy.</p>
+<p><strong>HeyCatch (from app version 1.0.6):</strong> if you agree to statistics from this version on, we also send to <strong>HeyCatch</strong> (HeyCatch, Inc., USA) which screens you open and single steps such as "onboarding finished", "trial started", "subscription started" or "workout finished", plus device model, iOS and app version and your IP address (used to derive country and city). <strong>If you are signed in, we link this to your account ID, your email address and your first name.</strong> So this part is not anonymous; the app says so when it asks. Weight, food and other health values are not sent to HeyCatch. This shows us how people find Buffd and where they drop off. HeyCatch processes the data on our behalf in the USA and uses PostHog, Inc. (USA) for this. If you only agreed to the earlier anonymous statistics, we send nothing to HeyCatch unless you switch the toggle on again.</p>
 
 <h3>3.5c Crash reports</h3>
 <p>If the app crashes or freezes, it sends the report that iOS creates about it to our database at Supabase (Frankfurt). <strong>This happens independently of the consent in 3.5.</strong> It contains: type and time of the error, app version and build, iOS version, device model, technical error details (e.g. signal, termination reason, shortened error text) and the list of program locations. Entries from the app such as food, weight or workouts are not part of it. If you are signed in, the report is linked to your account and deleted with it; without an account it has no user ID.</p>
@@ -132,8 +134,9 @@
 <h3>3.7a Subscription</h3>
 <p>You need a subscription to use the app (yearly with 7 days free, or monthly). If you set up the app before November 18, 2026, you keep using it without a subscription. You buy and manage the subscription through your Apple Account. Apple processes the payment; we receive no payment data, name or Apple ID. The app checks with Apple on your iPhone whether a subscription is active. <strong>If you are signed in, it also sends Apple's signed purchase receipt to our server</strong> (Supabase, Frankfurt), and new purchases are linked to your account ID so Apple can tell us about renewals, cancellations and refunds. We store with your account: Apple's purchase number, the chosen subscription, whether it was a test purchase, expiry or revocation and, if applicable, the end of a free period. If you accept a friend's invitation as a new user, we remember on the server and in the app until when you got 30 days free for it. Legal basis: Art. 6(1)(b) GDPR.</p>
 
-<h3>3.8 Website buffd.app</h3>
-<p>The former address increvio.com redirects to buffd.app. This website is hosted by GitHub Pages (GitHub Inc., USA). When you visit, GitHub processes technical data such as your IP address, time and browser to deliver the page and protect it against attacks. Legal basis: our legitimate interest in a secure, fast website (Art. 6(1)(f) GDPR). The website sets no cookies, uses no analytics tools and loads no fonts or content from third parties.</p>
+<h3 id="website">3.8 Website buffd.app</h3>
+<p>The former address increvio.com redirects to buffd.app. This website is hosted by GitHub Pages (GitHub Inc., USA). When you visit, GitHub processes technical data such as your IP address, time and browser to deliver the page and protect it against attacks. Legal basis: our legitimate interest in a secure, fast website (Art. 6(1)(f) GDPR). Without your consent, the website sets no cookies, uses no analytics tools and loads no fonts or content from third parties.</p>
+<p><strong>Visitor statistics (consent only):</strong> on your first visit we ask whether we may count your visit. Only if you tap "Yes" do we start the analytics tool <strong>HeyCatch</strong> (HeyCatch, Inc., USA). It then stores a random ID in your browser (cookie and local storage, up to 365 days) and records which pages you open, what you click, which link brought you here, your browser, device and screen size, and your IP address (used to derive country and city). We do not collect names or email addresses on the website. This shows us which pages are read and how visitors find us. HeyCatch processes the data on our behalf in the USA and uses PostHog, Inc. (USA) for this. It sends and stores nothing before you answer; we only store your answer itself so we don't ask every time. Legal basis: your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG). You can withdraw it at any time, and we then delete the ID in your browser: <a href="#" data-stats-reset>Change answer</a>.</p>
 
 <h3>3.8b Applying as a creator on buffd.app/creators (optional)</h3>
 <p>If you apply as a creator partner on our website, we send your details (<strong>name, email address, Instagram and TikTok name or link, rough follower count and your message</strong>) through a server function at Supabase (Frankfurt) and the email service Resend as an email to our Google Workspace inbox. We don't store them in a database. We look at your public profile and reply by email or direct message. Purpose: to set up a partnership. Legal basis: Art. 6(1)(b) GDPR (steps taken at your request before a contract). Deletion: if no partnership follows, we delete the email after 6 months at the latest; otherwise the retention periods for business records apply. You can ask us to delete it anytime at support@increvio.com.</p>
@@ -180,6 +183,7 @@
 <tr><td>Apple</td><td>App Store, subscription, notifications</td><td></td><td>Apple's own privacy policy</td></tr>
 <tr><td>Google Cloud EMEA Ltd. (Google Workspace)</td><td>Our email inbox (e.g. emails to support@increvio.com, creator applications)</td><td>EU and USA</td><td>Data processing agreement with EU Standard Contractual Clauses and EU-US Data Privacy Framework</td></tr>
 <tr><td>GitHub Inc.</td><td>Hosting of this website</td><td>USA</td><td>EU-US Data Privacy Framework</td></tr>
+<tr><td>HeyCatch, Inc. (with PostHog, Inc. as sub-processor)</td><td>Visitor statistics of the website and account-linked usage statistics of the app (each with consent only)</td><td>USA</td><td>Data processing agreement with EU Standard Contractual Clauses</td></tr>
 </tbody>
 </table>
 <p>We do not sell data and do not share it for advertising.</p>
@@ -193,7 +197,7 @@
 <li>Feed entries: until you delete your account.</li>
 <li>AI usage timestamps, subscription status, crash reports with account, shared plan: at the latest until you delete your account; the shared plan earlier if you stop sharing.</li>
 <li>Push address: until you sign out, delete your account or Apple reports the app was removed.</li>
-<li>Usage statistics: anonymous, without reference to you.</li>
+<li>Usage statistics: anonymous at TelemetryDeck, without reference to you. Data at HeyCatch (3.5 and 3.8) is deleted at your request (email to support@increvio.com), otherwise at the latest two months after we stop using HeyCatch.</li>
 </ul>
 
 <h2>6. Delete your account and data, withdraw consent</h2>

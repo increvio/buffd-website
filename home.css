@@ -1,15 +1,20 @@
-/* Startseite als Scroll-Präsentation (30.11.2026). Gehört zu website-src/show.html und website/home.js.
-   Ein Handy bleibt stehen, die Szenen wechseln beim Scrollen. Farben: Weiß, Schwarz, helles Grau, Grün nur für „geschafft“ wie in der App. */
+/* Startseite, Abschnitte mit dem Handy (Umbau 3.12.2026). Gehört zu website-src/show.html und website/home.js.
+   Wie auf Apples Produktseiten: jeder Abschnitt ist eine volle Seite mit eigenem Handy, man scrollt normal durch. Nichts ist festgehalten,
+   nichts hängt am Scroll-Stand. Alle Handys sind gleich groß (--ps, setzt home.js einmal nach der Fensterbreite).
+   Farben: Weiß, Schwarz, helles Grau, Grün nur für „geschafft“ wie in der App. */
 
-/* ---------- Bühne ---------- */
-.reel { position: relative; height: 600vh; height: 600lvh; }   /* nicht .show nennen: diese Klasse setzt das Seiten-Skript auf den schwebenden Knopf */
-.stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: var(--sbg); color: var(--sfg);
-  transition: background-color .55s ease, color .55s ease; --nav: 64px; }
-.stage[data-theme="light"] { --sbg: #fff; --sfg: #1c1c1e; --smu: #5f6368; --sline: rgba(0, 0, 0, .14); }
-.stage[data-theme="soft"] { --sbg: #f5f5f7; --sfg: #1c1c1e; --smu: #5f6368; --sline: rgba(0, 0, 0, .14); }
-.stage[data-theme="dark"] { --sbg: #000; --sfg: #f5f5f7; --smu: #a1a1a6; --sline: rgba(255, 255, 255, .22); }
+/* ---------- Abschnitte ---------- */
+.scenes { --ps: .64; }                                   /* Maßstab des Handys (421 × 880 px bei 1) */
+@media (min-width: 900px) { .scenes { --ps: .78; } }
+.scene { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px;
+  padding: 64px 22px 76px; background: var(--sbg); color: var(--sfg); overflow: hidden; overflow: clip; }
+.scene[data-theme="light"] { --sbg: #fff; --sfg: #1c1c1e; --smu: #5f6368; --sline: rgba(0, 0, 0, .14); }
+.scene[data-theme="soft"] { --sbg: #f5f5f7; --sfg: #1c1c1e; --smu: #5f6368; --sline: rgba(0, 0, 0, .14); }
+.scene[data-theme="dark"] { --sbg: #000; --sfg: #f5f5f7; --smu: #a1a1a6; --sline: rgba(255, 255, 255, .22); }
+/* Start: Text oben, das Handy ragt unten aus dem Bild */
+.scene.hero { height: calc(100vh - 64px); height: calc(100svh - 64px); min-height: 560px; justify-content: flex-start; padding: 26px 22px 0; gap: 30px; }
 
-/* Kopfzeile wird über schwarzen Szenen dunkel */
+/* Kopfzeile wird über schwarzen Abschnitten dunkel */
 .nav, .nav .brand, .nav nav a, .nav .btn { transition: background-color .4s ease, color .4s ease, border-color .2s; }
 body.on-dark .nav { background: rgba(0, 0, 0, .86); border-bottom-color: transparent; }
 body.on-dark .nav .brand { color: #fff; }
@@ -18,21 +23,19 @@ body.on-dark .nav nav a:not(.btn) { color: #a1a1a6; }
 body.on-dark .nav nav a:not(.btn):hover { color: #fff; }
 body.on-dark .nav .btn { background: #fff; color: #1c1c1e; }
 
-/* ---------- Texte neben dem Handy ---------- */
-.cap { position: absolute; z-index: 3; left: 0; right: 0; top: calc(var(--nav) + 18px); padding: 0 22px; text-align: center;
-  opacity: var(--o, 0); transform: translate3d(0, var(--ty, 0px), 0); pointer-events: none; will-change: opacity, transform; }
-.cap.on { pointer-events: auto; }
+/* ---------- Texte ---------- */
+.cap { position: relative; z-index: 3; text-align: center; flex: none; }
 .cap h1, .cap h2 { color: inherit; margin: 0 auto; }
 .cap h1 { font-size: clamp(36px, 6.2vw, 84px); max-width: 13em; text-wrap: balance; }
-.cap h2 { font-size: clamp(27px, 4.4vw, 60px); letter-spacing: -.035em; line-height: 1.04; max-width: 11em; text-wrap: balance; }
+.cap h2 { font-size: clamp(30px, 4.4vw, 60px); letter-spacing: -.035em; line-height: 1.04; max-width: 11em; text-wrap: balance; }
 .cap .eyebrow { color: var(--smu); justify-content: center; margin-bottom: 10px; }
 .cap .cta-row { justify-content: center; margin-top: 20px; }
-.stage[data-theme="dark"] .cap .btn { background: #fff; color: #1c1c1e; }
-.giant { font-weight: 700; font-size: clamp(40px, 12vw, 168px); line-height: .92; letter-spacing: -.055em; margin: 0 0 6px; font-variant-numeric: tabular-nums; transition: color .3s; }
+.scene[data-theme="dark"] .cap .btn { background: #fff; color: #1c1c1e; }
+.giant { font-weight: 700; font-size: clamp(56px, 12vw, 168px); line-height: .92; letter-spacing: -.055em; margin: 0 0 8px; font-variant-numeric: tabular-nums; transition: color .3s; }
 .giant small { font-size: .42em; letter-spacing: -.03em; margin-left: .08em; color: var(--smu); font-weight: 600; }
 .giant small:first-child { margin: 0 .04em 0 0; }
 .zone-on .giant { color: #30d158; }
-.hint { display: inline-flex; align-items: center; gap: 9px; margin-top: 10px; padding: 6px 13px 6px 11px; border-radius: 999px; border: 1px solid var(--sline);
+.hint { display: inline-flex; align-items: center; gap: 9px; margin: 14px 0 0; padding: 6px 13px 6px 11px; border-radius: 999px; border: 1px solid var(--sline);
   font-size: 14px; font-weight: 600; color: var(--sfg); }
 .hint i { width: 9px; height: 9px; border-radius: 50%; background: currentColor; position: relative; }
 .hint i::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid currentColor; opacity: 0; animation: ping 1.8s ease-out infinite; }
@@ -40,14 +43,13 @@ body.on-dark .nav .btn { background: #fff; color: #1c1c1e; }
 .axl { display: none; }
 
 @media (min-width: 900px) {
-  .hint { padding: 8px 14px 8px 12px; }
-  .cap.cap-top { top: calc(var(--nav) + clamp(20px, 5vh, 56px)); }
-  .cap.side-l, .cap.side-r { top: calc(50% + var(--nav) / 2); width: min(40vw, 500px); padding: 0; text-align: left;
-    transform: translate3d(0, calc(-50% + var(--ty, 0px)), 0); }
-  .cap.side-l { left: max(40px, calc(50% - 540px)); right: auto; }
-  .cap.side-r { right: max(40px, calc(50% - 540px)); left: auto; }
-  .cap.side-l h2, .cap.side-r h2 { margin: 0; }
-  .hint { margin-top: 26px; font-size: 15px; }
+  .scene { padding: 56px 40px; gap: clamp(48px, 9vw, 150px); }
+  .scene.side-l { flex-direction: row; } .scene.side-r { flex-direction: row-reverse; }
+  .scene.hero { padding-top: clamp(20px, 5vh, 56px); gap: 36px; }
+  .scene.finale { gap: 44px; }
+  .side-l .cap, .side-r .cap { width: min(40vw, 500px); text-align: left; }
+  .side-l .cap h2, .side-r .cap h2 { margin: 0; }
+  .hint { margin-top: 26px; padding: 8px 14px 8px 12px; font-size: 15px; }
   .giant { margin-bottom: 14px; }
   .axl { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 28px 0 0; max-width: 440px; }
   .axl li { display: flex; align-items: baseline; gap: 7px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--sline); font-size: 15px; font-weight: 500;
@@ -57,31 +59,39 @@ body.on-dark .nav .btn { background: #fff; color: #1c1c1e; }
   .axl li.low b { color: var(--sbg); }
 }
 
-/* ---------- Handy ---------- */
-.rig { position: absolute; z-index: 2; left: 50%; top: 50%; width: 0; height: 0; perspective: 1500px; animation: rise 1.1s cubic-bezier(.2, .8, .2, 1) both; }
-@keyframes rise { from { opacity: 0; transform: translateY(90px); } }
-.phone { position: absolute; left: -210.5px; top: -440px; width: 421px; height: 880px; padding: 14px; border-radius: 70px; background: #060607;
+/* ---------- Einblenden: einmal, ruhig, wenn der Abschnitt ins Bild kommt (Klasse „live“ setzt home.js) ---------- */
+.js .scene .cap > * { opacity: 0; transform: translate3d(0, 34px, 0); transition: opacity 1s ease, transform 1.2s cubic-bezier(.2, .8, .2, 1); }
+.js .scene .cap > :nth-child(2) { transition-delay: .12s; } .js .scene .cap > :nth-child(3) { transition-delay: .24s; } .js .scene .cap > :nth-child(4) { transition-delay: .36s; }
+.js .scene .ph { opacity: 0; transform: translate3d(0, 80px, 0); transition: opacity 1.1s ease .15s, transform 1.5s cubic-bezier(.2, .8, .2, 1) .15s; }
+.js .scene.hero .ph { transform: perspective(1500px) translate3d(0, 90px, 0) rotateX(16deg) rotateZ(-4deg); transition-duration: 1.2s, 1.8s; }   /* liegt kurz und stellt sich auf */
+.js .scene.live .cap > *, .js .scene.live .ph { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .scene .cap > *, .js .scene .ph, .mscroll, .fan img { transition: none !important; } }
+
+/* ---------- Handy: überall dieselbe Größe ---------- */
+.ph { position: relative; z-index: 2; flex: none; width: calc(421px * var(--ps)); height: calc(880px * var(--ps)); }
+.phone { position: absolute; left: 0; top: 0; width: 421px; height: 880px; padding: 14px; border-radius: 70px; background: #060607; transform-origin: 0 0; transform: scale(var(--ps));
   box-shadow: 0 0 0 2px #c5c5ca, 0 0 0 3.5px #8f8f95, 0 60px 100px -40px rgba(0, 0, 0, .5), 0 24px 44px -24px rgba(0, 0, 0, .35);
-  will-change: transform; transition: box-shadow .5s; user-select: none; -webkit-user-select: none; }
-.stage[data-theme="dark"] .phone { box-shadow: 0 0 0 2px #55555a, 0 0 0 3.5px #2c2c2e, 0 0 140px rgba(255, 255, 255, .13); }
+  user-select: none; -webkit-user-select: none; }
+.scene[data-theme="dark"] .phone { box-shadow: 0 0 0 2px #55555a, 0 0 0 3.5px #2c2c2e, 0 0 140px rgba(255, 255, 255, .13); }
 .phone::before, .phone::after { content: ""; position: absolute; width: 4px; border-radius: 2px; background: #9a9aa0; }
 .phone::before { left: -7px; top: 150px; height: 34px; box-shadow: 0 64px 0 #9a9aa0, 0 64px 0 #9a9aa0, 0 78px 0 #9a9aa0, 0 132px 0 #9a9aa0, 0 146px 0 #9a9aa0; }
 .phone::after { right: -7px; top: 250px; height: 104px; }
 .screen { position: relative; width: 393px; height: 852px; border-radius: 56px; overflow: hidden; background: #fff; color: #1c1c1e; isolation: isolate; transform: translateZ(0);
-  font: 400 15px/1.3 var(--font); letter-spacing: -.01em; }
+  font: 400 15px/1.3 var(--font); letter-spacing: -.01em; text-align: left; }
 .island { position: absolute; z-index: 9; left: 50%; top: 11px; width: 124px; height: 36px; margin-left: -62px; border-radius: 20px; background: #000; }
 .sbar { position: absolute; z-index: 8; inset: 0 0 auto 0; height: 56px; display: flex; justify-content: space-between; align-items: center; padding: 4px 32px 0 54px;
-  font-weight: 600; font-size: 17px; transition: color .3s; }
+  font-weight: 600; font-size: 17px; }
 .sb-ic { display: flex; gap: 6px; align-items: center; } .sb-ic svg { fill: currentColor; }
 .screen.on-photo .sbar { color: #fff; }
-.home-ind { position: absolute; z-index: 8; bottom: 8px; left: 50%; width: 138px; height: 5px; margin-left: -69px; border-radius: 3px; background: #1c1c1e; transition: background-color .3s; }
+.home-ind { position: absolute; z-index: 8; bottom: 8px; left: 50%; width: 138px; height: 5px; margin-left: -69px; border-radius: 3px; background: #1c1c1e; }
 .screen.on-photo .home-ind { background: #fff; }
-.scr { position: absolute; inset: 0; background: #fff; visibility: hidden; will-change: transform; }
+.scr { position: absolute; inset: 0; background: #fff; }
 .grab { width: 36px; height: 5px; border-radius: 3px; background: #e3e3e6; margin: 0 auto; }
 
 /* Muskelaufbau */
 .s-muscle::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 78px; background: linear-gradient(#fff 62%, rgba(255, 255, 255, 0)); pointer-events: none; }
-.mscroll { padding: 62px 26px 0; will-change: transform; }
+.mscroll { padding: 62px 26px 0; transition: transform 1.8s cubic-bezier(.3, 0, .2, 1) .7s; }
+[data-scene="tiles"].live .mscroll { transform: translate3d(0, -404px, 0); }
 .m-title { font-weight: 700; font-size: 30px; letter-spacing: -.03em; margin-top: 16px; }
 .m-lab { margin-top: 24px; color: #a2a6b0; font-weight: 500; }
 .m-score { font-weight: 700; font-size: 36px; letter-spacing: -.03em; line-height: 1.15; font-variant-numeric: tabular-nums; }
@@ -95,7 +105,7 @@ body.on-dark .nav .btn { background: #fff; color: #1c1c1e; }
 .zone-on .radar .shape { fill: #d8f6e0; }
 .radar .dot { fill: #fff; stroke: #1c1c1e; stroke-width: 3; opacity: 0; transition: opacity .3s, r .15s; }
 .radar .hit { fill: transparent; pointer-events: none; touch-action: none; cursor: grab; }
-.radar.live .dot { opacity: 1; } .radar.live .hit { pointer-events: all; }
+.radar.drag .dot { opacity: 1; } .radar.drag .hit { pointer-events: all; }
 .radar .dot.grabbed { r: 10; }
 .band { position: relative; display: flex; gap: 4px; margin-top: 8px; }
 .band i { height: 12px; border-radius: 6px; background: #d9dadd; flex: 50; } .band i:nth-child(2) { background: #a8e6bc; flex: 30; } .band i:nth-child(3) { background: #30d158; flex: 20; }
@@ -206,14 +216,18 @@ body.on-dark .nav .btn { background: #fff; color: #1c1c1e; }
 .lg.you { background: #fff; box-shadow: 0 6px 18px rgba(0, 0, 0, .1), 0 0 0 1px #f1f1f3; z-index: 2; } .lg.you > b { color: #1c1c1e; }
 .lg u.sent { background: #1c1c1e; color: #fff; animation: bump .35s ease; }
 
-/* ---------- Fächer am Ende ---------- */
-.fan { position: absolute; z-index: 1; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
-.fan img { position: absolute; left: 0; top: 0; max-width: none; width: 486.7px; height: auto; margin: -464px 0 0 -243.35px; opacity: 0; will-change: transform, opacity; }
+/* ---------- Fächer am Ende: vier Bilder fahren hinter dem Handy aus ---------- */
+.fan { position: relative; flex: none; }
+.fan img { position: absolute; z-index: calc(2 - var(--ak)); left: 50%; top: 50%; max-width: none; width: calc(486.7px * var(--ps)); height: auto;
+  margin: calc(-464px * var(--ps)) 0 0 calc(-243.35px * var(--ps)); opacity: 0; transform: scale(calc(1 - var(--ak) * .09));
+  transition: opacity .9s ease .5s, transform 1.7s cubic-bezier(.2, .8, .2, 1) .5s; }
+.fan img[data-k="-2"] { --k: -2; --ak: 2; } .fan img[data-k="-1"] { --k: -1; --ak: 1; } .fan img[data-k="1"] { --k: 1; --ak: 1; } .fan img[data-k="2"] { --k: 2; --ak: 2; }
+.scene.live .fan img { opacity: 1; transform: translate3d(calc(var(--k) * 337px * var(--ps)), calc(var(--ak) * 14px), 0) scale(calc(1 - var(--ak) * .09)) rotate(calc(var(--k) * 3deg)); }
+.fan .ph { z-index: 3; }
 
 /* ---------- Ohne JavaScript: Texte untereinander, kein Handy ---------- */
-html:not(.js) .reel { height: auto; } html:not(.js) .stage { position: static; height: auto; padding: 40px 0; }
-html:not(.js) .cap { position: static; opacity: 1; padding: 28px 22px; transform: none; width: auto; text-align: center; pointer-events: auto; }
-html:not(.js) .rig, html:not(.js) .fan, html:not(.js) .hint, html:not(.js) .giant { display: none; }
+html:not(.js) .scene, html:not(.js) .scene.hero { min-height: 0; height: auto; padding: 40px 22px; }
+html:not(.js) .ph, html:not(.js) .fan, html:not(.js) .hint, html:not(.js) .giant { display: none; }
 
 /* ---------- Laufband mit den Details ---------- */
 .tape { padding: clamp(56px, 8vw, 104px) 0 0; overflow: hidden; }
@@ -229,7 +243,7 @@ html:not(.js) .rig, html:not(.js) .fan, html:not(.js) .hint, html:not(.js) .gian
 /* ---------- Sanftes Einblenden der Abschnitte darunter ---------- */
 .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .8, .2, 1); }
 .js .reveal.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } .rig { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } }
 
 /* ---------- Abschnitte unter der Präsentation (Stand 30.11. abends: wenig Text, überall ein Bild) ---------- */
 .price-grid { display: grid; gap: 28px; align-items: center; }

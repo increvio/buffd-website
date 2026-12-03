@@ -1,0 +1,20 @@
+/* Rezensionen wie im App Store (3.12.): eine Karte auf dem Handy, links und rechts schaut die nächste rein; am PC mehrere.
+   Wischen in beide Richtungen ohne Ende (reviews.js legt Kopien davor und dahinter und springt im Stillstand unsichtbar zurück). */
+.rv { position: relative; margin-top: 36px; }
+.rv-track { display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding: 4px max(var(--gutter, 22px), calc((100vw - var(--max, 1120px)) / 2 + var(--gutter, 22px))) 8px; scroll-padding: 0 max(var(--gutter, 22px), calc((100vw - var(--max, 1120px)) / 2 + var(--gutter, 22px))); }
+.rv-track::-webkit-scrollbar { display: none; }
+.rv-card { flex: none; width: calc(100vw - 72px); scroll-snap-align: center; background: var(--soft, #f5f5f7); color: var(--ink, #1c1c1e); border-radius: 24px; padding: 22px 22px 24px;
+  display: flex; flex-direction: column; gap: 12px; list-style: none; }
+@media (min-width: 700px) { .rv-card { width: 320px; scroll-snap-align: start; } }
+.rv-stars { display: flex; gap: 3px; color: var(--ink, #1c1c1e); }
+.rv-stars svg { width: 17px; height: 17px; fill: currentColor; display: block; }
+.rv-card p { margin: 0; font-size: 17px; font-weight: 500; line-height: 1.42; letter-spacing: -.01em; flex: 1; }
+.rv-card .rv-by { font-size: 14px; font-weight: 600; color: var(--muted, #5f6368); }
+.rv-nav { display: none; }
+@media (min-width: 900px) and (hover: hover) {
+  .rv-nav { display: flex; gap: 10px; justify-content: flex-end; max-width: var(--max, 1120px); margin: 18px auto 0; padding: 0 var(--gutter, 22px); }
+  .rv-nav button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--soft, #f5f5f7); color: var(--ink, #1c1c1e); cursor: pointer; display: grid; place-items: center; transition: background-color .15s; }
+  .rv-nav button:hover { background: #e8e8ed; }
+}
+.voices:not(.section) { padding: clamp(72px, 10vw, 128px) 0 0; }

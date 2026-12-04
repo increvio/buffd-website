@@ -314,22 +314,25 @@ form .btn.busy .spin{display:block}
   v.addEventListener("input", upd); p.addEventListener("input", upd); upd();
   try { sessionStorage.setItem("fromCreators", "1"); } catch {}
 
-  // Fragen weich auf- und zuklappen: Höhe läuft mit, der Pfeil dreht sofort
+  // Fragen weich auf- und zuklappen: Höhe läuft mit, der Pfeil dreht sofort; es ist immer nur eine Frage offen
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  for (const d of document.querySelectorAll(".faq-list details")) {
-    const sm = d.querySelector("summary"); let an;
-    sm.addEventListener("click", e => {
-      e.preventDefault();
-      const opening = !d.classList.contains("on");
-      const from = d.offsetHeight;
-      if (an) an.cancel();
-      d.open = true; d.classList.toggle("on", opening);
-      const to = opening ? d.scrollHeight + 1 : sm.offsetHeight + 1;
-      if (calm) { d.open = opening; return; }
-      an = d.animate({ height: [from + "px", to + "px"] }, { duration: 320, easing: "cubic-bezier(.3,.7,.2,1)" });
-      an.onfinish = () => { an = null; if (!opening) d.open = false; };
-    });
-  }
+  const faqs = [...document.querySelectorAll(".faq-list details")], run = new Map();
+  const fold = (d, opening) => {
+    const sm = d.querySelector("summary"), from = d.offsetHeight;
+    if (run.has(d)) run.get(d).cancel();
+    d.open = true; d.classList.toggle("on", opening);
+    const to = opening ? d.scrollHeight + 1 : sm.offsetHeight + 1;
+    if (calm) { d.open = opening; return; }
+    const an = d.animate({ height: [from + "px", to + "px"] }, { duration: 320, easing: "cubic-bezier(.3,.7,.2,1)" });
+    run.set(d, an);
+    an.onfinish = () => { run.delete(d); if (!opening) d.open = false; };
+  };
+  for (const d of faqs) d.querySelector("summary").addEventListener("click", e => {
+    e.preventDefault();
+    const opening = !d.classList.contains("on");
+    if (opening) for (const o of faqs) if (o !== d && o.classList.contains("on")) fold(o, false);
+    fold(d, opening);
+  });
 
   const nav = document.querySelector(".nav"), dock = $("dock"), ap = $("claim");
   const onScroll = () => {

@@ -13,6 +13,8 @@
 .scene[data-theme="dark"] { --sbg: #000; --sfg: #f5f5f7; --smu: #a1a1a6; --sline: rgba(255, 255, 255, .22); }
 /* Start: Text oben, das Handy ragt unten aus dem Bild */
 .scene.hero { height: calc(100vh - 64px); height: calc(100svh - 64px); min-height: 560px; justify-content: flex-start; padding: 26px 22px 0; gap: 30px; }
+/* Unten läuft das Handy weich ins Weiß aus, damit der Schnitt gewollt aussieht */
+.scene.hero::after { content: ""; position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; top: calc(var(--cut, 100%) - 56px); background: linear-gradient(rgba(255, 255, 255, 0), #fff 56px); pointer-events: none; }
 
 /* Kopfzeile wird über schwarzen Abschnitten dunkel */
 .nav, .nav .brand, .nav nav a, .nav .btn { transition: background-color .4s ease, color .4s ease, border-color .2s; }
@@ -90,8 +92,8 @@ body.on-dark .nav .btn { background: #fff; color: #1c1c1e; }
 
 /* Muskelaufbau */
 .s-muscle::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 78px; background: linear-gradient(#fff 62%, rgba(255, 255, 255, 0)); pointer-events: none; }
-.mscroll { padding: 62px 26px 0; transition: transform 1.8s cubic-bezier(.3, 0, .2, 1) .7s; }
-[data-scene="tiles"].live .mscroll { transform: translate3d(0, -404px, 0); }
+.mscroll { padding: 62px 26px 0; }
+[data-scene="tiles"] .mscroll { transform: translate3d(0, -404px, 0); }   /* steht schon bei den Kacheln, kein Wischen (Timur 5.12.: ruckelig) */
 .m-title { font-weight: 700; font-size: 30px; letter-spacing: -.03em; margin-top: 16px; }
 .m-lab { margin-top: 24px; color: #a2a6b0; font-weight: 500; }
 .m-score { font-weight: 700; font-size: 36px; letter-spacing: -.03em; line-height: 1.15; font-variant-numeric: tabular-nums; }
@@ -128,6 +130,8 @@ body.on-dark .nav .btn { background: #fff; color: #1c1c1e; }
 .s-train { background: #fafafa; padding: 0 14px; }
 .t-head { display: flex; align-items: center; justify-content: space-between; padding: 64px 4px 14px 12px; font-size: 18px; }
 .t-timer { display: flex; align-items: center; gap: 7px; background: #1c1c1e; color: #fff; border-radius: 99px; padding: 9px 14px; font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+.t-timer { opacity: 0; transform: scale(.6); transition: opacity .3s ease, transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+.t-timer.on { opacity: 1; transform: none; }   /* Pause-Timer erscheint erst mit dem ersten Satz */
 .t-timer.bump { animation: bump .35s ease; }
 @keyframes bump { 40% { transform: scale(1.14); } }
 .t-card { background: #fff; border-radius: 24px; padding: 18px 16px; margin-bottom: 10px; box-shadow: 0 1px 0 #ececee, 0 0 0 1px #f1f1f3; }
@@ -168,7 +172,7 @@ body.on-dark .nav .btn { background: #fff; color: #1c1c1e; }
 
 /* Kamera */
 .s-cam { background: #000; }
-.c-photo { position: absolute; left: 0; top: 96px; width: 393px; height: 558px; object-fit: cover; }
+.c-photo { position: absolute; left: 0; top: 0; width: 393px; height: 852px; object-fit: cover; }
 .c-frame i { position: absolute; width: 34px; height: 34px; border: 3px solid #fff; opacity: .9; }
 .c-frame i:nth-child(1) { left: 26px; top: 190px; border-right: 0; border-bottom: 0; border-radius: 12px 0 0 0; }
 .c-frame i:nth-child(2) { right: 26px; top: 190px; border-left: 0; border-bottom: 0; border-radius: 0 12px 0 0; }
@@ -219,8 +223,12 @@ body.on-dark .nav .btn { background: #fff; color: #1c1c1e; }
 /* ---------- Fächer am Ende: vier Bilder fahren hinter dem Handy aus ---------- */
 .fan { position: relative; flex: none; }
 .fan img { position: absolute; z-index: calc(2 - var(--ak)); left: 50%; top: 50%; max-width: none; width: calc(445.8px * var(--ps)); height: auto;
-  margin: calc(-452.4px * var(--ps)) 0 0 calc(-222.9px * var(--ps)); filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .14)); opacity: 0; transform: scale(calc(1 - var(--ak) * .09));
-  transition: opacity .9s ease .5s, transform 1.7s cubic-bezier(.2, .8, .2, 1) .5s; }
+  margin: calc(-452.4px * var(--ps)) 0 0 calc(-222.9px * var(--ps)); filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .14)); opacity: 0; transform: scale(.74);
+  transition: opacity .25s ease 1.2s, transform 1.6s cubic-bezier(.2, .8, .2, 1) 1.2s; }
+/* Ganzer Fächer steigt als Einheit auf, die Bilder liegen bis dahin klein und unsichtbar hinter dem Handy (vorher lugten sie unten hervor) */
+.js .scene.finale .fan { opacity: 0; transform: translate3d(0, 80px, 0); transition: opacity 1.1s ease .15s, transform 1.5s cubic-bezier(.2, .8, .2, 1) .15s; }
+.js .scene.finale.live .fan { opacity: 1; transform: none; }
+.js .scene.finale .fan .ph { opacity: 1; transform: none; transition: none; }
 .fan img[data-k="-2"] { --k: -2; --ak: 2; } .fan img[data-k="-1"] { --k: -1; --ak: 1; } .fan img[data-k="1"] { --k: 1; --ak: 1; } .fan img[data-k="2"] { --k: 2; --ak: 2; }
 .scene.live .fan img { opacity: 1; transform: translate3d(calc(var(--k) * 337px * var(--ps)), calc(var(--ak) * 14px), 0) scale(calc(1 - var(--ak) * .09)) rotate(calc(var(--k) * 3deg)); }
 .fan .ph { z-index: 3; }
@@ -228,6 +236,14 @@ body.on-dark .nav .btn { background: #fff; color: #1c1c1e; }
 /* ---------- Ohne JavaScript: Texte untereinander, kein Handy ---------- */
 html:not(.js) .scene, html:not(.js) .scene.hero { min-height: 0; height: auto; padding: 40px 22px; }
 html:not(.js) .ph, html:not(.js) .fan, html:not(.js) .hint, html:not(.js) .giant { display: none; }
+
+/* ---------- Fragen: weich auf- und zuklappen (Bewegung in home.js, wie /creators) ---------- */
+.js .faq-list details { overflow: hidden; }
+.js .faq-list details[open]:not(.on) summary::after { transform: translateY(-70%) rotate(45deg); }
+.js .faq-list details.on summary::after { transform: translateY(-30%) rotate(-135deg); }
+.js .faq-list summary::after { transition: transform .32s cubic-bezier(.3, .7, .2, 1); }
+.js .faq-list details p { transition: opacity .28s ease; opacity: 0; }
+.js .faq-list details.on p { opacity: 1; }
 
 /* ---------- Laufband mit den Details ---------- */
 .tape { padding: clamp(56px, 8vw, 104px) 0 0; overflow: hidden; }

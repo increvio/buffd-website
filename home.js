@@ -128,6 +128,25 @@
   const dragChart = makeChart(sceneOf('chart'), { drag: true });
   const charts = [makeChart($('.scene.hero'), { cycle: IDLE, zone: false }), dragChart, makeChart(sceneOf('tiles'), { follow: dragChart }), makeChart(sceneOf('finale'), { cycle: FINALE })];
 
+  // ---------- Einstieg: das Handy ragt unten aus dem Bild, der Schnitt darf aber nie durch eine Kachel mit Ring gehen (Timur 5.12.) ----------
+  // Fällt die Unterkante in einen geschützten Streifen, läuft das Handy schon knapp darüber weich ins Weiß aus (home.css, --cut).
+  const hero = $('.scene.hero'), heroPh = $('.ph', hero);
+  function fitHero() {
+    hero.style.removeProperty('--cut');
+    const ps = parseFloat(getComputedStyle(root).getPropertyValue('--ps')) || .7;
+    let cut = hero.offsetHeight;
+    // Geschützte Streifen im Bildschirm (Bildschirm-Pixel): unterste Achse und Zonen-Leiste mit rundem Regler samt Beschriftung, dann jede Kachelreihe
+    const tabs = $('.m-tabs', hero), bandL = $('.band-l', hero), tiles = $$('.tile', hero), radarTop = tabs.offsetTop + tabs.offsetHeight + 4;   // SVG hat kein offsetTop
+    const zones = [[radarTop + 280, bandL.offsetTop + bandL.offsetHeight]];   // unterste Achse (Kalorien) bis Zonen-Beschriftung
+    for (let k = 0; k < tiles.length; k += 2) zones.push([tiles[k].offsetTop, tiles[k].offsetTop + tiles[k].offsetHeight]);
+    const y = v => heroPh.offsetTop + (14 + v) * ps;
+    for (const [a, b] of zones) if (cut > y(a) - 10 * ps && cut < y(b) + 12 * ps) { cut = Math.round(y(a) - 12 * ps); break; }
+    if (cut !== hero.offsetHeight) hero.style.setProperty('--cut', cut + 'px');
+  }
+  fitHero(); document.fonts?.ready.then(fitHero); addEventListener('load', fitHero);   // Schrift verschiebt die Überschrift, danach neu messen
+  let fitW = innerWidth, fitH = probe.offsetHeight;
+  addEventListener('resize', () => { if (innerWidth !== fitW || probe.offsetHeight !== fitH) { fitW = innerWidth; fitH = probe.offsetHeight; fitHero(); } });
+
   // Kurze Vorführung nach der Uhr: fn bekommt 0 bis 1
   function play(ms, fn, delay = 0) {
     if (reduce) return fn(1);
@@ -138,7 +157,7 @@
 
   // ---------- Training: Sätze haken sich nacheinander ab. Sobald der Besucher einen antippt, gehören sie ihm. ----------
   const train = sceneOf('training'), sets = $$('.set', train), timerEl = $('[data-out="timer"]', train);
-  let setDone = [false, false, false], setsMine = false, timer = 169;
+  let setDone = [false, false, false], setsMine = false, timer = 180;
   const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
   function drawSets() {
     const next = setDone.indexOf(false);
@@ -147,9 +166,9 @@
       el.classList.toggle('done', setDone[i]); el.classList.toggle('next', i === next);
     });
   }
-  function restTimer() { timer = 180; timerEl.textContent = fmt(timer); const p = timerEl.parentNode; p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); }
+  function restTimer() { timer = 180; timerEl.textContent = fmt(timer); const p = timerEl.parentNode, first = !p.classList.contains('on'); p.classList.add('on'); if (first) return; p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); }
   sets.forEach((el, i) => onTap(el, () => { setsMine = true; setDone[i] = !setDone[i]; drawSets(); if (setDone[i]) restTimer(); }));
-  setInterval(() => { if (train.vis && train.classList.contains('live') && timer > 0) timerEl.textContent = fmt(--timer); }, 1000);
+  setInterval(() => { if (train.vis && timerEl.parentNode.classList.contains('on') && timer > 0) timerEl.textContent = fmt(--timer); }, 1000);
   drawSets();
 
   // ---------- Fortschritt: Linie zeichnet sich, Gewicht zählt hoch ----------
@@ -198,7 +217,8 @@
 
   // ---------- Abschnitt kommt ins Bild: einblenden und Vorführung starten (einmal) ----------
   const START = {
-    training: () => [900, 1900, 2900].forEach((ms, i) => setTimeout(() => { if (!setsMine) { setDone[i] = true; drawSets(); restTimer(); } }, reduce ? 0 : ms)),
+    // Nur der erste Satz hakt sich von selbst ab (nach einer Weile), dann läuft der Pause-Timer. Die anderen tippt der Besucher (Timur 5.12.).
+    training: () => setTimeout(() => { if (!setsMine) { setDone[0] = true; drawSets(); restTimer(); } }, reduce ? 0 : 2200),
     progress: () => play(2800, drawProgress, 500),
     camera: () => setTimeout(() => { if (!camMine) cam.classList.add('shot'); }, reduce ? 0 : 1700),
     friends: () => play(2600, drawLeague, 800),
@@ -234,6 +254,25 @@
     document.body.classList.toggle('on-dark', !!top && top.dataset.theme === 'dark');
   }, { rootMargin: '-40px 0px -92% 0px' });
   scenes.forEach(s => navIO.observe(s));
+
+  // Fragen weich auf- und zuklappen wie auf /creators: Hoehe laeuft mit, der Pfeil dreht sofort, immer nur eine Frage offen
+  const faqs = [...document.querySelectorAll('.faq-list details')], run = new Map();
+  const fold = (d, opening) => {
+    const sm = d.querySelector('summary'), from = d.offsetHeight;
+    if (run.has(d)) run.get(d).cancel();
+    d.open = true; d.classList.toggle('on', opening);
+    const to = opening ? d.scrollHeight + 1 : sm.offsetHeight + 1;
+    if (reduce) { d.open = opening; return; }
+    const an = d.animate({ height: [from + 'px', to + 'px'] }, { duration: 320, easing: 'cubic-bezier(.3,.7,.2,1)' });
+    run.set(d, an);
+    an.onfinish = () => { run.delete(d); if (!opening) d.open = false; };
+  };
+  for (const d of faqs) d.querySelector('summary').addEventListener('click', e => {
+    e.preventDefault();
+    const opening = !d.classList.contains('on');
+    if (opening) for (const o of faqs) if (o !== d && o.classList.contains('on')) fold(o, false);
+    fold(d, opening);
+  });
 
   // Laufband: Inhalt verdoppeln, damit es ohne Sprung durchläuft
   document.querySelectorAll('.marquee').forEach(m => { const c = m.firstElementChild.cloneNode(true); c.setAttribute('aria-hidden', 'true'); m.append(c); });

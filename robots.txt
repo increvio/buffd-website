@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /zeuge/
 Disallow: /warteliste/
+Disallow: /team/
 
 Sitemap: https://buffd.app/sitemap.xml

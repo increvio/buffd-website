@@ -128,7 +128,7 @@
   const dragChart = makeChart(sceneOf('chart'), { drag: true });
   const charts = [makeChart($('.scene.hero'), { cycle: IDLE, zone: false }), dragChart, makeChart(sceneOf('tiles'), { follow: dragChart }), makeChart(sceneOf('finale'), { cycle: FINALE })];
 
-  // ---------- Einstieg: das Handy ragt unten aus dem Bild, der Schnitt darf aber nie durch eine Kachel mit Ring gehen (Timur 5.12.) ----------
+  // ---------- Einstieg: das Handy ragt unten aus dem Bild, der Schnitt darf aber nie durch eine Kachel mit Ring gehen ----------
   // Fällt die Unterkante in einen geschützten Streifen, läuft das Handy schon knapp darüber weich ins Weiß aus (home.css, --cut).
   const hero = $('.scene.hero'), heroPh = $('.ph', hero);
   function fitHero() {
@@ -217,7 +217,7 @@
 
   // ---------- Abschnitt kommt ins Bild: einblenden und Vorführung starten (einmal) ----------
   const START = {
-    // Nur der erste Satz hakt sich von selbst ab (nach einer Weile), dann läuft der Pause-Timer. Die anderen tippt der Besucher (Timur 5.12.).
+    // Nur der erste Satz hakt sich von selbst ab (nach einer Weile), dann läuft der Pause-Timer. Die anderen tippt der Besucher.
     training: () => setTimeout(() => { if (!setsMine) { setDone[0] = true; drawSets(); restTimer(); } }, reduce ? 0 : 2200),
     progress: () => play(2800, drawProgress, 500),
     camera: () => setTimeout(() => { if (!camMine) cam.classList.add('shot'); }, reduce ? 0 : 1700),
